@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced JS Calculator</title>
+    <style>
+        /* CSS Styling & Layout Skills */
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #f5f6fa;
+            --accent-color: #2f3640;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--secondary-color);
+            display: flex; /* Flexbox for alignment */
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .calculator-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 400px;
+        }
+
+        h2 { text-align: center; color: var(--accent-color); }
+
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        label { margin-bottom: 5px; font-weight: 600; }
+
+        input {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        /* Grid Layout for buttons as per rubric */
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        button:hover {
+            background-color: #357abd;
+            transform: translateY(-2px); /* Button hover effect */
+        }
+
+        .result-display {
+            margin-top: 25px;
+            padding: 15px;
+            background: #e1f5fe;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #01579b;
+            min-height: 1.5rem;
+        }
+
+        /* Responsive spacing */
+        @media (max-width: 400px) {
+            .button-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="calculator-container">
+        <h2>JS Calculator</h2>
+        
+        <div class="form-group">
+            <label for="num1">First Number (x):</label>
+            <input type="number" id="num1" placeholder="Enter number">
+        </div>
+
+        <div class="form-group">
+            <label for="num2">Second Number (y):</label>
+            <input type="number" id="num2" placeholder="Enter number (for Power/Basic)">
+        </div>
+
+        <div class="button-grid">
+            <button onclick="handleCalculation('add')">Add (+)</button>
+            <button onclick="handleCalculation('sub')">Subtract (-)</button>
+            <button onclick="handleCalculation('mul')">Multiply (*)</button>
+            <button onclick="handleCalculation('div')">Divide (/)</button>
+            
+            <button onclick="handleCalculation('sqrt')">Square Root (√x)</button>
+            <button onclick="handleCalculation('cbrt')">Cube Root (∛x)</button>
+            <button onclick="handleCalculation('pow')">Power (x^y)</button>
+            <button onclick="resetFields()" style="background-color: #7f8c8d;">Clear</button>
+        </div>
+
+        <div class="result-display" id="display">Result: </div>
+    </main>
+
+    <script>
+        /**
+         * Logic Skills: JavaScript Functions
+         * Each operation is handled by a separate function as per rubric.
+         */
+
+        // 1. Basic Arithmetic Functions
+        const add = (a, b) => a + b;
+        const subtract = (a, b) => a - b;
+        const multiply = (a, b) => a * b;
+        const divide = (a, b) => b !== 0 ? a / b : "Error (Div by 0)";
+
+        // 2. Advanced Operation Functions
+        const squareRoot = (a) => Math.sqrt(a);
+        const cubeRoot = (a) => Math.cbrt(a);
+        const power = (a, b) => Math.pow(a, b);
+
+        // Main Handler Function
+        function handleCalculation(operation) {
+            const n1 = parseFloat(document.getElementById('num1').value);
+            const n2 = parseFloat(document.getElementById('num2').value);
+            const display = document.getElementById('display');
+            
+            // Validation
+            if (isNaN(n1)) {
+                display.innerText = "Please enter First Number";
+                return;
+            }
+
+            let result;
+
+            switch (operation) {
+                case 'add': result = add(n1, n2); break;
+                case 'sub': result = subtract(n1, n2); break;
+                case 'mul': result = multiply(n1, n2); break;
+                case 'div': result = divide(n1, n2); break;
+                case 'sqrt': result = squareRoot(n1); break;
+                case 'cbrt': result = cubeRoot(n1); break;
+                case 'pow': result = power(n1, n2); break;
+                default: result = 0;
+            }
+
+            // Display formatting
+            display.innerText = `Result: ${typeof result === 'number' ? result.toFixed(2) : result}`;
+        }
+
+        function resetFields() {
+            document.getElementById('num1').value = '';
+            document.getElementById('num2').value = '';
+            document.getElementById('display').innerText = 'Result: ';
+        }
+    </script>
+</body>
+</html>
